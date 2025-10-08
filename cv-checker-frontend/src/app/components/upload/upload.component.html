@@ -1,0 +1,118 @@
+<div class="upload-container">
+  <div class="header">
+    <div class="logo-circle">
+      <svg width="50" height="50" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="35" stroke="#7c3aed" stroke-width="3"/>
+        <circle cx="40" cy="40" r="25" stroke="#7c3aed" stroke-width="3"/>
+        <circle cx="40" cy="40" r="15" fill="#7c3aed"/>
+      </svg>
+    </div>
+    <h1 class="title">CV Reader</h1>
+    <p class="subtitle">Analyze your CV with AI technology</p>
+  </div>
+
+  <div class="form-container">
+    <!-- CV Upload Section -->
+    <div class="upload-section">
+      <div class="section-header">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c3aed">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/>
+          <polyline points="14 2 14 8 20 8" stroke-width="2"/>
+        </svg>
+        <span *ngIf="!fileName">Click to upload your CV</span>
+        <span *ngIf="fileName" class="file-name">{{ fileName }}</span>
+      </div>
+
+      <div
+        class="upload-box"
+        (dragover)="onDragOver($event)"
+        (drop)="onDrop($event)"
+        [class.has-file]="fileName">
+        <input
+          type="file"
+          id="fileInput"
+          (change)="onFileSelected($event)"
+          accept=".pdf,.docx,.txt"
+          hidden>
+
+        <label for="fileInput" class="upload-label">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#7c3aed">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="17 8 12 3 7 8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="3" x2="12" y2="15" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="upload-text" *ngIf="!fileName">Click to upload your CV</span>
+          <span class="upload-text uploaded" *ngIf="fileName">{{ fileName }}</span>
+          <span class="supported-formats">Supported formats: PDF, DOCX, TXT</span>
+        </label>
+
+        <button *ngIf="fileName" class="remove-file-btn" (click)="removeFile()">✕</button>
+      </div>
+    </div>
+
+    <!-- Job Description Section -->
+    <div class="job-description-section">
+      <div class="section-header">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c3aed">
+          <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Job Description</span>
+      </div>
+
+      <div class="textarea-container">
+        <textarea
+          [(ngModel)]="jobDescription"
+          placeholder="Paste the job description here..."
+          class="job-description-input"></textarea>
+        <button
+          *ngIf="jobDescription"
+          class="clear-btn"
+          (click)="clearJobDescription()">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button
+        class="scan-button"
+        (click)="scanCV()"
+        [disabled]="isLoading || !selectedFile || !jobDescription">
+        <svg *ngIf="!isLoading" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div *ngIf="isLoading" class="spinner"></div>
+        <span *ngIf="!isLoading">Scan CV</span>
+        <span *ngIf="isLoading">Analyzing...</span>
+      </button>
+
+      <button class="clear-all-button" (click)="removeFile(); clearJobDescription()">
+        Clear
+      </button>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="tips-section">
+      <div class="tips-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12l10 5 10-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Tips for Best ResultsComponent</span>
+      </div>
+      <ul class="tips-list">
+        <li>Ensure your CV is clear and readable</li>
+        <li>Enter the complete job description for accurate analysis</li>
+        <li>Use PDF files for the best results</li>
+      </ul>
+    </div>
+  </div>
+</div>

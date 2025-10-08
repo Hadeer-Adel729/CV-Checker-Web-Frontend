@@ -1,0 +1,107 @@
+<div class="results-container" *ngIf="result">
+  <div class="header">
+    <button class="back-button" (click)="goBack()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <h1 class="title">Analysis Result</h1>
+  </div>
+
+  <div class="content">
+    <!-- Match Score Card -->
+    <div class="score-card">
+      <div class="score-circle-container">
+        <svg class="score-circle" viewBox="0 0 120 120">
+          <circle class="circle-bg" cx="60" cy="60" r="50"/>
+          <circle
+            class="circle-progress"
+            [class.high]="getScoreClass() === 'high'"
+            [class.medium]="getScoreClass() === 'medium'"
+            [class.low]="getScoreClass() === 'low'"
+            cx="60"
+            cy="60"
+            r="50"
+            [style.stroke-dashoffset]="getCircleStrokeDashoffset()"/>
+        </svg>
+        <div class="score-text">
+          <span class="score-number">{{ result.matchScore }}%</span>
+        </div>
+      </div>
+      <h2 class="score-label" [class.high]="getScoreClass() === 'high'"
+          [class.medium]="getScoreClass() === 'medium'"
+          [class.low]="getScoreClass() === 'low'">
+        {{ getScoreLabel() }}
+      </h2>
+      <p class="score-subtitle">Job Requirements Match Score</p>
+    </div>
+
+    <!-- Strengths Section -->
+    <div class="collapsible-section">
+      <button class="section-header" (click)="toggleStrengths()" [class.active]="showStrengths">
+        <div class="header-content">
+          <span class="section-icon">✓</span>
+          <span class="section-title">Strengths</span>
+        </div>
+        <svg class="chevron" [class.rotated]="showStrengths" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline points="6 9 12 15 18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="section-content" [class.show]="showStrengths">
+        <div class="strength-item" *ngFor="let strength of result.strength">
+          {{ strength }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Areas for Improvement Section -->
+    <div class="collapsible-section">
+      <button class="section-header weakness" (click)="toggleWeakness()" [class.active]="showWeakness">
+        <div class="header-content">
+          <span class="section-icon">!</span>
+          <span class="section-title">Areas for Improvement</span>
+        </div>
+        <svg class="chevron" [class.rotated]="showWeakness" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline points="6 9 12 15 18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="section-content" [class.show]="showWeakness">
+        <div class="weakness-item" *ngFor="let weakness of result.weakness">
+          {{ weakness }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    <div class="collapsible-section">
+      <button class="section-header recommendations" (click)="toggleRecommendations()" [class.active]="showRecommendations">
+        <div class="header-content">
+          <span class="section-icon">💡</span>
+          <span class="section-title">Recommendations</span>
+        </div>
+        <svg class="chevron" [class.rotated]="showRecommendations" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline points="6 9 12 15 18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="section-content" [class.show]="showRecommendations">
+        <div class="summary-box">
+          {{ result.summary }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="next-steps">
+      <h3>Next Steps for Improvement</h3>
+      <p>Use the provided recommendations to enhance your CV and increase your chances of success</p>
+      <button class="action-button" (click)="goBack()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-width="2" stroke-linecap="round"/>
+          <polyline points="17 8 12 3 7 8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="12" y1="3" x2="12" y2="15" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Analyze Another CV
+      </button>
+    </div>
+  </div>
+</div>
