@@ -1,6 +1,7 @@
-export interface CvMatchResult{
+export interface CvMatchResult {
   matchScore: number;
-  strength: string[];
-  weakness: string[];
+  strengths: string[];    
+  weaknesses: string[];   
+  improvements: string[]; 
   summary: string;
 }
