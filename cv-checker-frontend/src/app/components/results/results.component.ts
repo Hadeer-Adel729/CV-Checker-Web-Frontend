@@ -19,6 +19,7 @@ export class ResultComponent implements OnInit {
     improvements: false,
     summary: false
   };
+   circumference: number = 2 * Math.PI * 80;
   offset: number = 0;
 
   constructor(
@@ -39,7 +40,7 @@ export class ResultComponent implements OnInit {
       return;
     }
 
-      this.offset = this.result.matchScore;
+     this.offset = this.result.matchScore ;
   }
 
   getMatchColor(score: number): string {
