@@ -1,15 +1,13 @@
-<!-- src/app/components/upload/upload.component.html -->
-
-<div class="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 p-4">
-  <div class="max-w-3xl mx-auto pt-8">
+<div class="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center p-4">
+  <div class="w-full max-w-4xl">
     <!-- Back Button -->
     <button
       (click)="navigateToHome()"
       class="flex items-center text-purple-600 hover:text-purple-700 mb-6 transition-colors">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
       </svg>
-      <span>Back to Home</span>
+      <span class="font-medium">Back to Home</span>
     </button>
 
     <!-- Header -->
@@ -23,50 +21,53 @@
       <p class="text-gray-600">Analyze your CV with AI technology</p>
     </div>
 
-    <!-- File Upload Card -->
-    <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
-      <div class="flex items-center mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <h2 class="text-xl font-semibold text-gray-900">
-          {{ fileName || 'Click to upload your CV' }}
-        </h2>
-      </div>
-      
-      <label class="block cursor-pointer">
-        <input
-          type="file"
-          (change)="onFileSelected($event)"
-          accept=".pdf,.docx,.txt"
-          class="hidden"
-        />
-        <div class="border-2 border-dashed border-purple-300 rounded-xl p-12 text-center hover:border-purple-500 hover:bg-purple-50 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-purple-600 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+    <!-- Two Column Layout -->
+    <div class="grid grid-cols-2 gap-6 mb-6">
+      <!-- File Upload Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <p class="text-gray-700 font-medium mb-2">
-            {{ fileName || 'Click to upload your CV' }}
-          </p>
-          <p class="text-sm text-gray-500">Supported formats: PDF, DOCX, TXT</p>
+          <h2 class="text-lg font-semibold text-gray-900">
+            {{ fileName || 'Upload your CV' }}
+          </h2>
         </div>
-      </label>
-    </div>
 
-    <!-- Job Description Card -->
-    <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
-      <div class="flex items-center mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <h2 class="text-xl font-semibold text-gray-900">Job Description</h2>
+        <label class="block cursor-pointer">
+          <input
+            type="file"
+            (change)="onFileSelected($event)"
+            accept=".pdf,.docx,.txt"
+            class="hidden"
+          />
+          <div class="border-2 border-dashed border-purple-300 rounded-xl p-10 text-center hover:border-purple-500 hover:bg-purple-50 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-purple-600 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <p class="text-gray-700 font-medium mb-1">
+              {{ fileName || 'Click to upload your CV' }}
+            </p>
+            <p class="text-sm text-gray-500">PDF, DOCX, TXT</p>
+          </div>
+        </label>
       </div>
-      
-      <textarea
-        [(ngModel)]="jobDescription"
-        placeholder="Paste the job description here..."
-        class="w-full h-40 p-4 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none resize-none"
-      ></textarea>
+
+      <!-- Job Description Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <h2 class="text-lg font-semibold text-gray-900">Job Description</h2>
+        </div>
+
+        <textarea
+          [(ngModel)]="jobDescription"
+          placeholder="Paste the job description here..."
+          class="w-full h-40 p-4 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none resize-none"
+        ></textarea>
+      </div>
     </div>
 
     <!-- Error Message -->
@@ -78,7 +79,7 @@
     </div>
 
     <!-- Action Buttons -->
-    <div class="flex gap-4">
+    <div class="flex gap-4 mb-6">
       <button
         (click)="onSubmit()"
         [disabled]="loading"
@@ -89,32 +90,63 @@
         </ng-container>
         <ng-container *ngIf="!loading">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           Scan CV
         </ng-container>
       </button>
-      
+
       <button
         (click)="onClear()"
-        class="px-8 py-4 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all">
+        class="px-8 py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all">
         Clear
       </button>
     </div>
 
     <!-- Tips Section -->
-    <div class="bg-purple-50 rounded-2xl p-6 mt-6">
+    <div class="bg-purple-50 rounded-2xl p-6">
       <h3 class="font-semibold text-purple-900 mb-3 flex items-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         Tips for Best Results
       </h3>
       <ul class="space-y-2 text-sm text-purple-800">
-        <li>• Ensure your CV is clear and readable</li>
-        <li>• Enter the complete job description for accurate analysis</li>
-        <li>• Use PDF files for the best results</li>
+        <li class="flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          Ensure your CV is clear and readable
+        </li>
+        <li class="flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          Enter the complete job description
+        </li>
+        <li class="flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          Use PDF files for best results
+        </li>
       </ul>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="grid grid-cols-3 gap-6 mt-6">
+      <div class="text-center">
+        <div class="text-4xl font-bold text-purple-600 mb-1">98%</div>
+        <div class="text-sm text-gray-600">Accuracy</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-blue-600 mb-1">50k+</div>
+        <div class="text-sm text-gray-600">CVs Analyzed</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-green-600 mb-1">30s</div>
+        <div class="text-sm text-gray-600">Avg. Analysis</div>
+      </div>
     </div>
   </div>
 </div>

@@ -1,5 +1,5 @@
-<div class="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 p-4">
-  <div class="max-w-3xl mx-auto pt-8" *ngIf="result">
+<div class="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 p-6">
+  <div class="max-w-5xl mx-auto" *ngIf="result">
     <!-- Back Button -->
     <button
       (click)="navigateToUpload()"
@@ -10,205 +10,204 @@
       <span>Back to Upload</span>
     </button>
 
-    <h1 class="text-3xl font-bold text-gray-900 mb-8">Analysis Result</h1>
+    <h1 class="text-3xl font-bold text-gray-900 mb-6">Analysis Result</h1>
 
-    <!-- Match Score Card -->
-    <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
-      <div class="flex flex-col items-center">
+    <!-- Match Score Card - Horizontal Layout -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+      <div class="flex items-center justify-center gap-8">
         <!-- SVG Circle Progress -->
-        <svg class="w-48 h-48 transform -rotate-90">
-          <circle
-            cx="96"
-            cy="96"
-            r="80"
-            stroke="#e5e7eb"
-            stroke-width="12"
+        <div class="relative">
+          <svg class="w-40 h-40 transform -rotate-90">
+            <circle
+              cx="80"
+              cy="80"
+              r="70"
+              stroke="#e5e7eb"
+              stroke-width="12"
+              fill="none"
+            />
+            <circle
+              cx="80"
+              cy="80"
+              r="70"
+              [attr.stroke]="getStrokeColor(result.matchScore)"
+              stroke-width="12"
+              fill="none"
+              [attr.stroke-dasharray]="circumference"
+              [attr.stroke-dashoffset]="offset"
+              stroke-linecap="round"
+              class="transition-all duration-1000"
+            />
+          </svg>
+
+          <!-- Score Text Inside Circle -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div [ngClass]="getMatchColor(result.matchScore)" class="text-4xl font-bold">
+              {{ result.matchScore }}%
+            </div>
+          </div>
+        </div>
+
+        <!-- Label Beside Circle -->
+        <div>
+          <div [ngClass]="getMatchColor(result.matchScore)" class="text-2xl font-bold mb-1">
+            {{ getMatchLabel(result.matchScore) }}
+          </div>
+          <p class="text-gray-500">Job Requirements Match</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Column Grid for All Sections -->
+    <div class="grid grid-cols-2 gap-6 mb-6">
+      <!-- Strengths Section -->
+      <div *ngIf="result.strengths && result.strengths.length > 0" class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div
+          (click)="toggleSection('strengths')"
+          class="p-6 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
+          <h2 class="text-xl font-bold text-green-600 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Strengths
+            <span class="ml-2 text-sm font-normal text-gray-500">({{ result.strengths.length }})</span>
+          </h2>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 text-gray-400 transition-transform duration-300"
+            [class.rotate-180]="sectionStates.strengths"
             fill="none"
-          />
-          <circle
-            cx="96"
-            cy="96"
-            r="80"
-            [attr.stroke]="getStrokeColor(result.matchScore)"
-            stroke-width="12"
+            viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <div
+          *ngIf="sectionStates.strengths"
+          class="px-6 pb-6 pt-2 border-t border-gray-200 max-h-64 overflow-y-auto">
+          <div class="space-y-3">
+            <div *ngFor="let strength of result.strengths; let i = index"
+                 class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <p class="text-gray-800 flex items-start">
+                <span class="text-green-600 font-semibold mr-2">{{ i + 1 }}.</span>
+                {{ strength }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Areas for Improvement Section -->
+      <div *ngIf="result.weaknesses && result.weaknesses.length > 0" class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div
+          (click)="toggleSection('weaknesses')"
+          class="p-6 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
+          <h2 class="text-xl font-bold text-red-600 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Areas for Improvement
+            <span class="ml-2 text-sm font-normal text-gray-500">({{ result.weaknesses.length }})</span>
+          </h2>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 text-gray-400 transition-transform duration-300"
+            [class.rotate-180]="sectionStates.weaknesses"
             fill="none"
-            [attr.stroke-dasharray]="circumference"
-            [attr.stroke-dashoffset]="offset"
-            stroke-linecap="round"
-            class="transition-all duration-1000"
-          />
-        </svg>
-        
-        <!-- Score Text -->
-        <div class="absolute mt-20">
-          <div [ngClass]="getMatchColor(result.matchScore)" class="text-5xl font-bold">
-            {{ result.matchScore }}%
-          </div>
-        </div>
-        
-        <!-- Label -->
-        <div [ngClass]="getMatchColor(result.matchScore)" class="mt-32 text-xl font-semibold">
-          {{ getMatchLabel(result.matchScore) }}
-        </div>
-        <p class="text-gray-500 mt-2">Job Requirements Match Score</p>
-      </div>
-    </div>
-
-    <!-- Strengths Section -->
-    <div *ngIf="result.strengths && result.strengths.length > 0" class="bg-white rounded-2xl shadow-xl mb-6 overflow-hidden">
-      <!-- Clickable Header -->
-      <div 
-        (click)="toggleSection('strengths')"
-        class="p-8 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
-        <h2 class="text-2xl font-bold text-green-600 flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
-          Strengths
-          <span class="ml-2 text-sm font-normal text-gray-500">({{ result.strengths.length }})</span>
-        </h2>
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          class="w-5 h-5 text-gray-400 transition-transform duration-300" 
-          [class.rotate-180]="sectionStates.strengths"
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
-      
-      <!-- Dropdown Content -->
-      <div 
-        *ngIf="sectionStates.strengths"
-        class="px-8 pb-8 pt-4 border-t border-gray-200 animate-fade-in">
-        <div class="space-y-3">
-          <div *ngFor="let strength of result.strengths; let i = index" 
-               class="bg-green-50 border border-green-200 rounded-xl p-4 transition-all duration-300 hover:shadow-md">
-            <p class="text-gray-800 flex items-start">
-              <span class="text-green-600 font-semibold mr-2">{{ i + 1 }}.</span>
-              {{ strength }}
-            </p>
+        </div>
+
+        <div
+          *ngIf="sectionStates.weaknesses"
+          class="px-6 pb-6 pt-2 border-t border-gray-200 max-h-64 overflow-y-auto">
+          <div class="space-y-3">
+            <div *ngFor="let weakness of result.weaknesses; let i = index"
+                 class="bg-red-50 border border-red-200 rounded-lg p-4">
+              <p class="text-gray-800 flex items-start">
+                <span class="text-red-600 font-semibold mr-2">{{ i + 1 }}.</span>
+                {{ weakness }}
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Areas for Improvement Section -->
-    <div *ngIf="result.weaknesses && result.weaknesses.length > 0" class="bg-white rounded-2xl shadow-xl mb-6 overflow-hidden">
-      <!-- Clickable Header -->
-      <div 
-        (click)="toggleSection('weaknesses')"
-        class="p-8 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
-        <h2 class="text-2xl font-bold text-red-600 flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      <!-- Recommendations Section -->
+      <div *ngIf="result.improvements && result.improvements.length > 0" class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div
+          (click)="toggleSection('improvements')"
+          class="p-6 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
+          <h2 class="text-xl font-bold text-blue-600 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Recommendations
+            <span class="ml-2 text-sm font-normal text-gray-500">({{ result.improvements.length }})</span>
+          </h2>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 text-gray-400 transition-transform duration-300"
+            [class.rotate-180]="sectionStates.improvements"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
-          Areas for Improvement
-          <span class="ml-2 text-sm font-normal text-gray-500">({{ result.weaknesses.length }})</span>
-        </h2>
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          class="w-5 h-5 text-gray-400 transition-transform duration-300" 
-          [class.rotate-180]="sectionStates.weaknesses"
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
-      
-      <!-- Dropdown Content -->
-      <div 
-        *ngIf="sectionStates.weaknesses"
-        class="px-8 pb-8 pt-4 border-t border-gray-200 animate-fade-in">
-        <div class="space-y-3">
-          <div *ngFor="let weakness of result.weaknesses; let i = index" 
-               class="bg-red-50 border border-red-200 rounded-xl p-4 transition-all duration-300 hover:shadow-md">
-            <p class="text-gray-800 flex items-start">
-              <span class="text-red-600 font-semibold mr-2">{{ i + 1 }}.</span>
-              {{ weakness }}
-            </p>
+        </div>
+
+        <div
+          *ngIf="sectionStates.improvements"
+          class="px-6 pb-6 pt-2 border-t border-gray-200 max-h-64 overflow-y-auto">
+          <div class="space-y-3">
+            <div *ngFor="let improvement of result.improvements; let i = index"
+                 class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <p class="text-gray-800 flex items-start">
+                <span class="text-blue-600 font-semibold mr-2">{{ i + 1 }}.</span>
+                {{ improvement }}
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Improvements Section -->
-    <div *ngIf="result.improvements && result.improvements.length > 0" class="bg-white rounded-2xl shadow-xl mb-6 overflow-hidden">
-      <!-- Clickable Header -->
-      <div 
-        (click)="toggleSection('improvements')"
-        class="p-8 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
-        <h2 class="text-2xl font-bold text-blue-600 flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      <!-- Summary Section -->
+      <div *ngIf="result.summary" class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div
+          (click)="toggleSection('summary')"
+          class="p-6 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
+          <h2 class="text-xl font-bold text-purple-600 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+            Summary
+          </h2>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 text-gray-400 transition-transform duration-300"
+            [class.rotate-180]="sectionStates.summary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
-          Recommendations for Improvement
-          <span class="ml-2 text-sm font-normal text-gray-500">({{ result.improvements.length }})</span>
-        </h2>
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          class="w-5 h-5 text-gray-400 transition-transform duration-300" 
-          [class.rotate-180]="sectionStates.improvements"
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
-      
-      <!-- Dropdown Content -->
-      <div 
-        *ngIf="sectionStates.improvements"
-        class="px-8 pb-8 pt-4 border-t border-gray-200 animate-fade-in">
-        <div class="space-y-3">
-          <div *ngFor="let improvement of result.improvements; let i = index" 
-               class="bg-blue-50 border border-blue-200 rounded-xl p-4 transition-all duration-300 hover:shadow-md">
-            <p class="text-gray-800 flex items-start">
-              <span class="text-blue-600 font-semibold mr-2">{{ i + 1 }}.</span>
-              {{ improvement }}
-            </p>
-          </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Summary Section -->
-    <div *ngIf="result.summary" class="bg-white rounded-2xl shadow-xl mb-6 overflow-hidden">
-      <!-- Clickable Header -->
-      <div 
-        (click)="toggleSection('summary')"
-        class="p-8 cursor-pointer hover:bg-gray-50 transition-colors flex justify-between items-center">
-        <h2 class="text-2xl font-bold text-purple-600 flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-          </svg>
-          Summary
-        </h2>
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          class="w-5 h-5 text-gray-400 transition-transform duration-300" 
-          [class.rotate-180]="sectionStates.summary"
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
-      
-      <!-- Dropdown Content -->
-      <div 
-        *ngIf="sectionStates.summary"
-        class="px-8 pb-8 pt-4 border-t border-gray-200 animate-fade-in">
-        <div class="bg-purple-50 border border-purple-200 rounded-xl p-6">
-          <p class="text-gray-800 leading-relaxed">{{ result.summary }}</p>
+        <div
+          *ngIf="sectionStates.summary"
+          class="px-6 pb-6 pt-2 border-t border-gray-200 max-h-64 overflow-y-auto">
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-5">
+            <p class="text-gray-800 leading-relaxed">{{ result.summary }}</p>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Next Steps Card -->
-    <div class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-8 text-white">
+    <div class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-6 text-white">
       <h3 class="text-xl font-bold mb-3">Next Steps for Improvement</h3>
       <p class="text-purple-100">
         Use the provided recommendations to enhance your CV and increase your chances of success
