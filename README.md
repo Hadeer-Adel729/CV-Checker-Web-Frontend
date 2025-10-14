@@ -1,4 +1,6 @@
-<img width="1768" height="913" alt="Screenshot (673)" src="https://github.com/user-attachments/assets/34748a67-7a20-4944-8a9f-ed57a7e79a77" />
+
+<img width="1787" height="901" alt="Screenshot (681)" src="https://github.com/user-attachments/assets/6a9e31a6-e5ce-40cb-b703-1972fed44212" />
+
 
 <img width="1768" height="913" alt="Screenshot (673)" src="https://github.com/user-attachments/assets/157ab1ea-dc8a-4bc0-9c63-b2b9eb209522" />
 
